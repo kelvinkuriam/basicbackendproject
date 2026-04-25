@@ -1,8 +1,45 @@
+/**
+ * @file server.js
+ * @description Minimal Express.js HTTP server bootstrap.
+ *              Initializes the Express application, binds to a network port,
+ *              and starts listening for incoming HTTP requests.
+ * @requires express (npm install express)
+ * @runtime Node.js (CommonJS module system)
+ */
+
+// 📦 Import the Express framework using Node.js CommonJS module resolution.
+// Express is a lightweight, unopinionated web framework that sits on top of 
+// Node.js's native `http` and `https` modules. It provides routing, middleware 
+// pipelines, request/response object enhancements, and utility helpers.
 const express = require('express');
+
+// 🏗️ Instantiate the Express application.
+// `app` is a function that acts as the central request handler.
+// Under the hood, it creates a dispatcher that routes incoming requests 
+// through a middleware pipeline before matching them to defined route handlers.
 const app = express();
+
+// 🔌 Define the network port the server will bind to.
+// 8383 is an arbitrary ephemeral port. In production, this should be 
+// dynamically sourced via environment variables to support PaaS, Docker, 
+// or multi-instance deployments.
 const PORT = 8383;
 
-
-app.listen(PORT,()=>{
-    console.log(`server is running on port ${PORT}`);
-})
+/**
+ * 🚀 Bind and start the HTTP server.
+ * 
+ * `app.listen()` is a convenience wrapper around Node's native 
+ * `http.createServer(app).listen(PORT, callback)`.
+ * 
+ * It is asynchronous and non-blocking. The callback executes once the 
+ * underlying OS has successfully allocated the port and the server 
+ * is ready to accept TCP connections.
+ * 
+ * @param {number} PORT - The TCP port to listen on.
+ * @param {Function} callback - Runs on the 'listening' event.
+ */
+app.listen(PORT, () => {
+  console.log(`✅ Server is running on port ${PORT}`);
+  console.log(`🌐 Local URL: http://localhost:${PORT}`);
+  console.log(`🔍 Access logs: None configured (add Morgan/Winston for production)`);
+});
