@@ -25,6 +25,11 @@ const app = express();
 // or multi-instance deployments.
 const PORT = 8383;
 
+app.use(express.json()) //middleware to parse incoming JSON request bodies and make them available under req.body
+
+let data =['james']
+
+
 /**
  * 🚀 Bind and start the HTTP server.
  * 
@@ -43,16 +48,62 @@ const PORT = 8383;
 //the method informs the nature of request and the route is a further subdiectory (we direct the request to th body of the code to respond appropriately and these locations or routes are called endpoints)
 app.get('/',(req,res)=>{
     //endpoint 1 -/
+    console.log('User requested homepage website')
     console.log('Received GET request at /',req.method,req.url);
     //res.send('Hello World') 
-    res.sendStatus(200) //status code 200 means the request was successful and the server is sending back the requested data in the response body
+    //res.sendStatus(200) //status code 200 means the request was successful and the server is sending back the requested data in the response body
+    res.send(`
+        <body style = "background:pink; color:blue;">
+        <p>
+        ${JSON.stringify(data)}
+        </p>
+        <a href = "/dashboard">DashBoard</a>
+        
+        </body>
+        <script>console.log("This is my script")</script>
+        
+        `
+        )
 })
 
 app.get('/dashboard',(req,res)=>{
     console.log(`i hit the dash endpoint`)
-    res.send('hi')
+    res.send(`
+        <body>
+        <h1>DashBoard</h1>
+        <a href="/">Home</a>
+        </body>
+        
+        
+        
+        `)
 })
 
+//type 1-website endpoints these endpoints send back html and come when a user enters url in a browser
+
+//API endpoints (non visual) - 
+//CRUD create - post read-get update-put and delete-delete
+app.get('/api/data',(req,res)=>{
+    console.log(`i hit the api endpoint`)
+    //res.json(data);
+    res.status(200).send(data);
+})
+
+app.post('/api/data',(req,res)=>{
+    //someone wants to create a user for example when they click a sign up button
+    //the user clicks the sign up button and the frontend sends a post request to the backend with the user data in the body of the request and then the backend creates a new user in the database and sends back a response to the frontend with the status of the request and the newly created user data
+    const newData = req.body;
+    res.sendStatus(201) //status code 201 means the request was successful and the server has created a new resource as a result of the request and the new resource is sent back in the response body
+    data.push(newData.name)
+    console.log(newData)
+})
+
+
+app.delete('/api/data',(req,res)=>{
+    data.pop()
+    console.log('Deleted element at end of array')
+    res.sendStatus(203)
+})
 
 app.listen(PORT, () => {
   console.log(`✅ Server is running on port ${PORT}`);

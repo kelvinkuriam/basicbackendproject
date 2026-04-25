@@ -1,0 +1,23 @@
+###  TEST GET / WEBSITE ENDPOINTS
+GET http://localhost:8383
+
+### TEST GET /dashboard WEBSITE ENDPOINTS
+GET http://localhost:8383/dashboard
+
+### DATA ENDPOINT
+
+GET http://localhost:8383/api/data
+
+### data endpoint to get user
+
+POST http://localhost:8383/api/data
+Content-Type: application/json
+
+{
+    "name":"abby"
+}
+
+
+### DELETE END POINT
+
+DELETE http://localhost:8383/api/data
