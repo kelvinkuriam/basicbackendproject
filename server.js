@@ -38,6 +38,18 @@ const PORT = 8383;
  * @param {number} PORT - The TCP port to listen on.
  * @param {Function} callback - Runs on the 'listening' event.
  */
+
+//http verbsand routes
+//the method informs the nature of request and the route is a further subdiectory (we direct the request to th body of the code to respond appropriately and these locations or routes are called endpoints)
+app.get('/',(req,res)=>{
+    //endpoint 1 -/
+    console.log('Received GET request at /',req.method,req.url);
+    //res.send('Hello World') 
+    res.sendStatus(200) //status code 200 means the request was successful and the server is sending back the requested data in the response body
+})
+
+
+
 app.listen(PORT, () => {
   console.log(`✅ Server is running on port ${PORT}`);
   console.log(`🌐 Local URL: http://localhost:${PORT}`);
