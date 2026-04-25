@@ -48,6 +48,10 @@ app.get('/',(req,res)=>{
     res.sendStatus(200) //status code 200 means the request was successful and the server is sending back the requested data in the response body
 })
 
+app.get('/dashboard',(req,res)=>{
+    console.log(`i hit the dash endpoint`)
+    res.send('hi')
+})
 
 
 app.listen(PORT, () => {
@@ -55,3 +59,10 @@ app.listen(PORT, () => {
   console.log(`🌐 Local URL: http://localhost:${PORT}`);
   console.log(`🔍 Access logs: None configured (add Morgan/Winston for production)`);
 });
+
+//status codes
+// 200 - OK
+// 201 - Created
+// 400 - Bad Request
+// 404 - Not Found
+// 500 - Internal Server Error
